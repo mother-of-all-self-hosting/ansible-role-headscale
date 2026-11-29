@@ -106,6 +106,9 @@
     mode: "0644"
   register: headscale_systemd_service_result
 
+- name: Determine whether Headscale container is stale
+  ansible.builtin.include_tasks: "{{ role_path }}/tasks/util/determine_container_staleness.yml"
+
 - name: Determine whether Headscale needs a restart
   ansible.builtin.set_fact:
     headscale_restart_necessary: >-
@@ -118,4 +121,5 @@
         or headscale_network_creation_result_ansible_module.changed | default(false)
         or headscale_network_creation_result_command.changed | default(false)
         or headscale_systemd_service_result.changed | default(false)
+        or headscale_container_stale | bool
       }}
