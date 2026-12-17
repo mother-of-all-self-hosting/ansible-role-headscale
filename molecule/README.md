@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -52,6 +52,10 @@ Tests a standard Headscale installation.
 The scenario runs Headscale with its embedded DERP server, rather than with the externally-fetched DERP map that the role defaults to. Headscale refuses to start with an empty DERP map, and the embedded server is the only way to satisfy that without reaching out to `controlplane.tailscale.com`.
 
 Verification goes past "the container is up": it checks Headscale's health endpoint, compares the version the daemon reports against the one the role installs, reads its Prometheus metrics, probes the embedded DERP server, and then drives the `headscale` CLI wrapper that this role installs to create a user and a pre-auth key and read both back out of the database.
+
+### `default-stale-container`
+
+Tests that Headscale is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
