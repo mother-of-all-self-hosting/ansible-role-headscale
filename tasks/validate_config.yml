@@ -33,6 +33,13 @@
     - { name: headscale_config_dns_base_domain, when: "{{ headscale_config_dns_magic_dns }}" }
     - { name: headscale_config_derp_server_stun_listen_addr, when: "{{ headscale_config_derp_server_enabled }}" }
 
+- name: Fail if Headscale architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ headscale_architecture }}`) which is not currently supported.
+      This Headscale role also does not support self-building yet, so it's not possible to make use of it.
+  when: "headscale_architecture not in ['amd64', 'arm64']"
+
 - name: Fail if published embedded DERP STUN listener is invalid
   vars:
     headscale_config_derp_server_stun_listen_addr_string: "{{ headscale_config_derp_server_stun_listen_addr | string }}"
