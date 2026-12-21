@@ -63,6 +63,7 @@ provisioner:
         headscale_gid: 1000
         headscale_hostname: headscale.molecule.test
         headscale_container_labels_traefik_enabled: false
+        headscale_architecture: amd64
 
         # Pinned to a literal value, because `verify.yml` invokes the
         # `headscale` CLI wrapper that this role installs underneath it, and
