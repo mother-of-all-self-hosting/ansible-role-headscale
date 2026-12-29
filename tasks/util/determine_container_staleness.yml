@@ -59,6 +59,7 @@
       loop:
         - "{{ headscale_base_path }}/env"
         - "{{ headscale_base_path }}/labels"
+        - "{{ headscale_config_path }}/config.yaml"
         - "{{ devture_systemd_docker_base_systemd_path }}/{{ headscale_identifier }}.service"
 
 - name: Determine whether Headscale container is stale
